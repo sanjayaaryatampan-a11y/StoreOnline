@@ -13,13 +13,24 @@ class DatabaseSeeder extends Seeder
     /**
      * Seed the application's database.
      */
-    public function run(): void
-    {
-        // User::factory(10)->create();
+public function run()
+{
+    \App\Models\User::create([
+        'nama'=>'Admin',
+        'email'=>'admin@toko.test',
+        'password'=>\Illuminate\Support\Facades\Hash::make('password'),
+        'role'=>'admin'
+    ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-    }
+    \App\Models\User::create([
+        'nama'=>'Customer',
+        'email'=>'customer@toko.test',
+        'password'=>\Illuminate\Support\Facades\Hash::make('password'),
+        'role'=>'customer'
+    ]);
+
+    \App\Models\Category::create(['nama'=>'Umum']);
+    \App\Models\Category::create(['nama'=>'Elektronik']);
+    \App\Models\Category::create(['nama'=>'Pakaian']);
+}
 }

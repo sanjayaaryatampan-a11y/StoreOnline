@@ -11,16 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-    Schema::create('products', function (Blueprint $table) {
-    $table->id();
-    $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
-    $table->string('nama');
-    $table->text('deskripsi')->nullable();
-    $table->integer('harga');
-    $table->integer('stok');
-    $table->string('gambar')->nullable();
-    $table->timestamps();
-});
+        Schema::create('products', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
+            $table->string('nama');
+            $table->text('deskripsi')->nullable();
+            $table->integer('harga')->default(0);
+            $table->integer('stok')->default(0);
+            $table->string('gambar')->nullable();
+            $table->timestamps();
+        });
 
     }
 
